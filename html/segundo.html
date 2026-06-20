@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.J.N & FILHOS | Combustíveis e Derivados de Petróleo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-logo: #0B4584;      /* O azul forte do logotipo M.J.N */
+            --azul-escuro: #06284F;    /* Tom de contraste escuro profissional */
+            --amarelo-logo: #F7C116;   /* O amarelo ouro vibrante do logo */
+            --branco: #FFFFFF;
+            --cinza-fundo: #F4F7FA;
+            --texto-escuro: #102236;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--cinza-fundo);
+            color: var(--texto-escuro);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- DESIGN DAS CURVAS CORPORATIVAS (Igual à imagem do logo) --- */
+        .wave-decorator {
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(90deg, var(--amarelo-logo) 0%, var(--azul-logo) 35%);
+            border-bottom-right-radius: 50px;
+        }
+
+        /* --- TOPO / HEADER --- */
+        header {
+            background-color: var(--branco);
+            padding: 15px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(11, 69, 132, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--azul-logo);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* O círculo estilizado exatamente como o símbolo "M" do logotipo */
+        .logo-m-dinamico {
+            background: var(--branco);
+            color: var(--amarelo-logo);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Space Grotesk', sans-serif;
+            border: 4px solid var(--azul-logo);
+            box-shadow: -3px 3px 0px var(--amarelo-logo);
+            position: relative;
+        }
+
+        .logo-textos h1 {
+            color: var(--azul-logo);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .logo-textos p {
+            font-size: 11px;
+            color: #555;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--azul-logo);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--amarelo-logo);
+        }
+
+        /* --- HERO SELECTION (ABERTURA IMPACTANTE COM CURVAS DO LOGO) --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 69, 132, 0.95) 0%, rgba(6, 40, 79, 0.9) 100%), url('https://images.unsplash.com/photo-1610452391215-6804ec6ff671?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            padding: 100px 8% 140px;
+            color: var(--branco);
+            text-align: center;
+            position: relative;
+            clip-path: ellipse(120% 100% at 50% 0%); /* Cria o efeito de curva elíptica do logo */
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h2 span {
+            color: var(--amarelo-logo);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        /* --- BOTÕES PROFISSIONAIS --- */
+        .btn-principal {
+            background: var(--amarelo-logo);
+            color: var(--azul-escuro);
+            padding: 14px 35px;
+            border-radius: 4px; /* Formato quadrado/sólido mais corporativo */
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(247, 193, 22, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-principal:hover {
+            background: var(--branco);
+            color: var(--azul-logo);
+            transform: translateY(-3px);
+        }
+
+        /* --- CARDS DE PRODUTOS --- */
+        .produtos-container {
+            padding: 0 8% 80px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .produto-card {
+            background: var(--branco);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(11, 69, 132, 0.08);
+            border-top: 5px solid var(--amarelo-logo);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .produto-card:hover {
+            border-top-color: var(--azul-logo);
+            transform: translateY(-5px);
+        }
+
+        .icone-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(11, 69, 132, 0.05);
+            color: var(--azul-logo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+            border: 2px solid var(--azul-logo);
+        }
+
+        .produto-card h3 {
+            color: var(--azul-logo);
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        /* --- INOVAÇÃO: SIMULADOR INTEGRADO AO WHATSAPP --- */
+        .secao-simulador {
+            padding: 80px 8%;
+            background-color: var(--branco);
+            border-top: 4px solid var(--azul-logo);
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 36px;
+            color: var(--azul-logo);
+        }
+
+        .titulo-secao span {
+            color: var(--amarelo-logo);
+        }
+
+        .painel-simulador {
+            background: linear-gradient(135deg, var(--azul-logo) 0%, var(--azul-escuro) 100%);
+            border-radius: 12px;
+            padding: 45px;
+            color: var(--branco);
+            max-width: 750px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(6, 40, 79, 0.25);
+            border-left: 8px solid var(--amarelo-logo);
+        }
+
+        .formulario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-grupo label {
+            font-weight: 600;
+            color: var(--amarelo-logo);
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .campo-grupo select, .campo-grupo input {
+            padding: 14px;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--texto-escuro);
+            background-color: var(--branco);
+        }
+
+        .campo-grupo select:focus, .campo-grupo input:focus {
+            outline: none;
+            border-color: var(--amarelo-logo);
+        }
+
+        .btn-whatsapp-envio {
+            grid-column: span 2;
+            background-color: #25D366; /* Cor oficial do WhatsApp */
+            color: var(--branco);
+            padding: 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-whatsapp-envio:hover {
+            background-color: #20ba59;
+            transform: scale(1.02);
+        }
+
+        /* --- ÁREA DE CONTATOS CORPORATIVOS --- */
+        .secao-contatos {
+            padding: 80px 8%;
+            background-color: var(--cinza-fundo);
+        }
+
+        .grid-contatos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .contato-card {
+            background: var(--branco);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border-left: 4px solid var(--azul-logo);
+        }
+
+        .contato-icone {
+            font-size: 24px;
+            color: var(--amarelo-logo);
+        }
+
+        .contato-texto h4 {
+            color: var(--azul-logo);
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        .contato-texto p, .contato-texto a {
+            color: #555;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- RODAPÉ PROFISSIONAL --- */
+        footer {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 40px 8% 20px;
+            text-align: center;
+            border-top: 6px solid var(--amarelo-logo);
+        }
+
+        .nif-box {
+            background: var(--azul-logo);
+            color: var(--amarelo-logo);
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Responsividade para Smartphones */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav ul { gap: 15px; }
+            .hero h2 { font-size: 32px; }
+            .formulario-grid { grid-template-columns: 1fr; }
+            .btn-whatsapp-envio { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wave-decorator"></div>
+
+    <header>
+        <div class="logo-box">
+            <div class="logo-m-dinamico">M</div>
+            <div class="logo-textos">
+                <h1>M.J.N & FILHOS</h1>
+                <p>Comércio Geral e Prestação de Serviço</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#simulador">Simulador</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h2>Combustíveis e Derivados de Petróleo com <span>Padrão de Excelência</span></h2>
+        <p>A M.J.N & FILHOS garante o fornecimento seguro e eficiente de energia de alta qualidade para frotas, indústrias e comércio em Luanda.</p>
+        <a href="#simulador" class="btn-principal"><i class="fas fa-calculator"></i> Ir para o Simulador</a>
+    </section>
+
+    <section class="produtos-container" id="produtos">
+        <div class="grid-produtos">
+            <div class="produto-card">
+                <div class="icone-box"><i class="fas fa-gas-pump"></i></div>
+                <h3>Combustíveis Líquidos</h3>
+                <p>Distribuição de Gasóleo e Gasolina Premium com alto rendimento para frotas comerciais e industriais.</p>
+            </div>
+            <div class="produto-card">
+                <div class="icone-box"><i class="fas fa-oil-can"></i></div>
+                <h3>Derivados de Petróleo</h3>
+                <p>Gama completa de óleos lubrificantes industriais e automotivos desenvolvidos com tecnologia de ponta.</p>
+            </div>
+            <div class="produto-card">
+                <div class="icone-box"><i class="fas fa-truck-moving"></i></div>
+                <h3>Logística Dedicada</h3>
+                <p>Entrega pontual e segura diretamente no local de operação do cliente, assegurando a continuidade do seu negócio.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao-simulador" id="simulador">
+        <div class="titulo-secao">
+            <h2>Simulador <span>Digital Inteligente</span></h2>
+            <p>Escolha o produto e a quantidade desejada abaixo para enviar o pedido diretamente para o nosso WhatsApp corporativo.</p>
+        </div>
+
+        <div class="painel-simulador">
+            <div class="formulario-grid">
+                <div class="campo-grupo">
+                    <label for="tipo_produto">1. Tipo de Produto</label>
+                    <select id="tipo_produto">
+                        <option value="Gasóleo Automotivo">Gasóleo Automotivo</option>
+                        <option value="Gasolina Premium">Gasolina Premium</option>
+                        <option value="Óleos e Lubrificantes">Óleos e Lubrificantes</option>
+                        <option value="Outros Derivados de Petróleo">Outros Derivados de Petróleo</option>
+                    </select>
+                </div>
+                <div class="campo-grupo">
+                    <label for="quantidade_litros">2. Quantidade Estimada (Litros)</label>
+                    <input type="number" id="quantidade_litros" value="1000" min="50">
+                </div>
+                <div class="campo-grupo" style="grid-column: span 2;">
+                    <label for="nome_cliente">Seu Nome ou Empresa (Opcional)</label>
+                    <input type="text" id="nome_cliente" placeholder="Ex: Logística Luanda Lda.">
+                </div>
+                
+                <button type="button" class="btn-whatsapp-envio" onclick="enviarParaWhatsApp()">
+                    <i class="fab fa-whatsapp" style="font-size: 24px;"></i> Finalizar Escolha e Enviar no WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao-contatos" id="contactos">
+        <div class="grid-contatos">
+            <div class="contato-card">
+                <i class="fas fa-phone-alt contato-icone"></i>
+                <div class="contato-textos">
+                    <h4>Terminais Telefónicos</h4>
+                    <p>+244 923 37 24 24</p>
+                    <p>+244 904 37 24 24</p>
+                </div>
+            </div>
+            <div class="contato-card">
+                <i class="fas fa-map-marker-alt contato-icone"></i>
+                <div class="contato-textos">
+                    <h4>Sede em Luanda</h4>
+                    <p>Bº 15 de Fevereiro, Rua - 16</p>
+                    <p>Casa nº 288, Zona 20 - Luanda</p>
+                </div>
+            </div>
+            <div class="contato-card">
+                <i class="fas fa-envelope contato-icone"></i>
+                <div class="contato-textos">
+                    <h4>Correio Eletrónico</h4>
+                    <p>m.j.n.filhos@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>M.J.N & FILHOS</strong> - Comércio Geral e Prestação de Serviço</p>
+        <div class="nif-box">NIF: 5484079047</div>
+        <p style="margin-top: 25px; font-size: 13px; opacity: 0.7;">&copy; 2026 M.J.N & FILHOS. Todos os direitos reservados. Luanda, Angola.</p>
+    </footer>
+
+    <script>
+        function enviarParaWhatsApp() {
+            // Número de telefone de destino obtido do logotipo
+            const telefonePai = "244923372424"; 
+            
+            // Captura os dados selecionados na tela
+            const produto = document.getElementById('tipo_produto').value;
+            const litros = document.getElementById('quantidade_litros').value;
+            const cliente = document.getElementById('nome_cliente').value || "Cliente Interessado";
+
+            // Monta o texto de forma profissional e organizada para o WhatsApp do seu pai
+            const textoMensagem = `Olá M.J.N & FILHOS!%0A%0A` +
+                                 `Gostaria de solicitar uma cotação através do simulador do site:%0A%0A` +
+                                 `• *Cliente/Empresa:* ${cliente}%0A` +
+                                 `• *Produto Escolhido:* ${produto}%0A` +
+                                 `• *Quantidade Solicitada:* ${litros} Litros%0A%0A` +
+                                 `Por favor, aguardo o retorno com as condições comerciais. Obrigado!`;
+
+            // Abre a API oficial do WhatsApp com os dados estruturados
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${telefonePai}&text=${textoMensagem}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+</body>
+</html>
